@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+jwt:
+  secret: "EstaEsUnaClaveSecretaSuperSeguraYMuyLargaDeAlMenos32CaracteresParaFirmarElTokenJWT123456"
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: ms-auth-service
+              uri: http://localhost:8090
+              predicates:
+                - Path=/auth/**, /users/**
+
+            - id: ms-citas-service
+              uri: http://localhost:8091
+              predicates:
+                - Path=/appointments/**
+
+            - id: ms-business-service
+              uri: http://localhost:8092
+              predicates:
+                - Path=/business/**, /data/**
